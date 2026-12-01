@@ -1,0 +1,55 @@
+<%- include('partials/header', {
+  title: 'Impact map',
+  // Leaflet is only loaded on this page, so other pages stay small.
+  extraHead: '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' +
+             '<link rel="stylesheet" href="/css/impact-map.css">'
+}) %>
+<div class="im-page">
+  <header class="im-header">
+    <h1>Where we work</h1>
+    <p>Every pin comes from field visits our staff recorded and our team approved.</p>
+  </header>
+
+  <div class="im-filters" role="group" aria-label="Filter by pillar">
+    <button type="button" class="im-filter is-active" data-pillar="all" aria-pressed="true">All</button>
+    <button type="button" class="im-filter" data-pillar="education" aria-pressed="false">
+      <span class="im-dot im-dot--education" aria-hidden="true"></span>Education
+    </button>
+    <button type="button" class="im-filter" data-pillar="basic-needs" aria-pressed="false">
+      <span class="im-dot im-dot--basic-needs" aria-hidden="true"></span>Basic needs
+    </button>
+    <button type="button" class="im-filter" data-pillar="jobs" aria-pressed="false">
+      <span class="im-dot im-dot--jobs" aria-hidden="true"></span>Job creation
+    </button>
+  </div>
+
+  <div id="impact-map" class="im-map" aria-label="Map of SRCA projects in the Solomon Islands"></div>
+  <p class="im-asof" id="im-asof">Showing <%= projects.length %> projects from approved field entries.</p>
+
+  <!-- Text list of the same projects: works without the map (screen readers,
+       keyboard users, or when map tiles can't load on a slow connection). -->
+  <section aria-labelledby="im-list-title">
+    <h2 id="im-list-title">All projects</h2>
+    <ul class="im-list" id="im-list">
+      <% projects.forEach(function (p) { %>
+        <li class="im-card" data-pillar="<%= p.pillar_slug %>" data-id="<%= p.project_id %>">
+          <span class="im-dot im-dot--<%= p.pillar_slug %>" aria-hidden="true"></span>
+          <div>
+            <h3><%= p.project_name %></h3>
+            <p class="im-meta"><%= p.pillar_name %> · <%= [p.village_name, p.province].filter(Boolean).join(', ') %></p>
+            <p><%= p.latest_story %></p>
+            <p class="im-meta"><%= p.people_served %> people served</p>
+            <button type="button" class="im-show" data-id="<%= p.project_id %>">Show on map</button>
+          </div>
+        </li>
+      <% }) %>
+      <% if (projects.length === 0) { %>
+        <li>No approved projects to show yet.</li>
+      <% } %>
+    </ul>
+  </section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/impact-map.js"></script>
+<%- include('partials/footer') %>
