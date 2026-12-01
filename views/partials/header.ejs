@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' | SRCA' : 'Solomon Rise & Care Association' %></title>
+  <link rel="stylesheet" href="/css/site.css">
+  <% if (typeof extraHead !== 'undefined') { %><%- extraHead %><% } %>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href="/">SRCA</a>
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/impact-map">Impact map</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
